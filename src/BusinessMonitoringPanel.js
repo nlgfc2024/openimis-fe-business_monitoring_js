@@ -7,6 +7,7 @@ import VisibilityIcon from '@material-ui/icons/Visibility';
 import EditIcon from '@material-ui/icons/Edit';
 import DeleteIcon from '@material-ui/icons/DeleteOutline';
 import { formatMessage, graphqlWithVariables, useGraphqlQuery } from '@openimis/fe-core';
+import createSubmissionId from './util/createSubmissionId';
 import { useDispatch } from 'react-redux';
 import useSessionState from './util/useSessionState';
 
@@ -82,9 +83,7 @@ function FieldInput({ field, value, onChange, error, message }) {
   const [focused, setFocused] = useState(false);
   const numeric = type === 'integer' || type === 'decimal';
   const money = numeric && unit === 'MK';
-  const workerCount = ['paid_workers', 'unpaid_workers'].includes(key);
-  const caption = workerCount ? `${label}${message('excludeOwners')}` : label;
-  const fieldLabel = unit && !money ? `${caption} (${unit})` : caption;
+  const fieldLabel = unit && !money ? `${label} (${unit})` : label;
   if (type === 'multichoice') {
     return (
       <Box role="group" aria-label={fieldLabel}>
@@ -204,7 +203,7 @@ export default function BusinessMonitoringPanel({ intl, enrolmentId, enrolmentTy
       record: record?.id,
       version: record ? record.form.version : form.version,
       fields: record ? record.form.fields : form.fields,
-      submission: record ? undefined : window.crypto.randomUUID(),
+      submission: record ? undefined : createSubmissionId(),
       start: record?.periodStart ?? '',
       answers: record?.answers ?? {},
     });

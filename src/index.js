@@ -54,9 +54,8 @@ function MonitoringTabLabel({ intl, onChange, tabStyle, isSelected, value }) {
 }
 
 function MonitoringTabContent({ intl, groupBeneficiaries, beneficiary }) {
-  const { data } = useGraphqlQuery(AVAILABLE);
   const enrolmentId = enrolmentUuid(groupBeneficiaries ?? beneficiary);
-  if (!data?.businessMonitoringAvailable || !enrolmentId) return null;
+  if (!enrolmentId) return null;
 
   const enrolmentType = groupBeneficiaries ? 'GROUP' : 'INDIVIDUAL';
   return (

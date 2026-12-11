@@ -12,7 +12,6 @@
   "businessMonitoring.add": "Add Monitoring Record",
   "businessMonitoring.noRecords": "No monitoring records yet.",
   "businessMonitoring.periodStart": "Date of visit",
-  "businessMonitoring.excludeOwners": "(exclude owners)",
   "businessMonitoring.actions": "Actions",
   "businessMonitoring.edit": "Edit monitoring record",
   "businessMonitoring.delete": "Delete monitoring record",
