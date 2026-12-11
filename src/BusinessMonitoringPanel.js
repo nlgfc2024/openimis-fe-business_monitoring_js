@@ -396,14 +396,15 @@ export default function BusinessMonitoringPanel({ intl, enrolmentId, enrolmentTy
       )}
       {deleting && (
         <Dialog open onClose={() => !saving && setDeleting(null)} aria-labelledby="monitoring-delete-title">
-          <DialogTitle id="monitoring-delete-title">{message('delete')}</DialogTitle>
-          <DialogContent>
-            <Typography>{message('confirmDelete')}</Typography>
-            {requestFailed && <Typography role="alert" color="error">{message('deleteError')}</Typography>}
-          </DialogContent>
+          <DialogTitle id="monitoring-delete-title">{message('confirmDelete')}</DialogTitle>
+          {requestFailed && (
+            <DialogContent>
+              <Typography role="alert" color="error">{message('deleteError')}</Typography>
+            </DialogContent>
+          )}
           <DialogActions>
-            <Button disabled={saving} onClick={() => setDeleting(null)}>{message('cancel')}</Button>
-            <Button color="secondary" disabled={saving} onClick={deleteRecord}>{message('delete')}</Button>
+            <Button disabled={saving} onClick={() => setDeleting(null)}>{message('no')}</Button>
+            <Button color="primary" variant="contained" disabled={saving} onClick={deleteRecord}>{message('yes')}</Button>
           </DialogActions>
         </Dialog>
       )}
